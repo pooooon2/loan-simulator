@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
+
 type Props = {
   params: {
-    amount: number;
-    rate: number;
-    years: number;
+    amount: number | "";
+    rate: number | "";
+    years: number | "";
     age?: number;
   };
   setParams: (v: any) => void;
@@ -13,7 +15,7 @@ type Props = {
 type InputProps = {
   label: string;
   value: number | string;
-  onChange: (v: number) => void;
+  onChange: (v: number | "") => void;
   step?: string;
   placeholder?: string;
 };
@@ -38,8 +40,8 @@ function Input({ label, value, onChange, step, placeholder }: InputProps) {
         type="number"
         step={step}
         placeholder={placeholder}
-        value={value === 0 ? "" : value}
-        onChange={(e) => onChange(e.target.value ? Number(e.target.value) : 0)}
+        value={value}
+        onChange={(e) => onChange(e.target.value ? Number(e.target.value) : "")}
         className="w-full border rounded-lg px-3 py-2 text-right"
       />
     </div>

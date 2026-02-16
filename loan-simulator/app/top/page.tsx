@@ -9,13 +9,18 @@ import { calculateLoan } from "@/lib/loanCalc";
 
 export default function Page() {
   const [params, setParams] = useState({
-    amount: 0,
-    rate: 0,
-    years: 0,
+    amount: "" as number | "",
+    rate: "" as number | "",
+    years: "" as number | "",
     age: undefined as number | undefined,
   });
 
-  const data = calculateLoan(params.amount, params.rate, params.years, params.age);
+  const data = calculateLoan(
+    params.amount === "" ? 0 : params.amount,
+    params.rate === "" ? 0 : params.rate,
+    params.years === "" ? 0 : params.years,
+    params.age
+  );
 
   return (
     <main className="min-h-screen bg-slate-50 p-4 flex justify-center">
