@@ -9,9 +9,9 @@ import { calculateLoan } from "@/lib/loanCalc";
 
 export default function Page() {
   const [params, setParams] = useState({
-    amount: 3000,
-    rate: 1.0,  
-    years: 35,
+    amount: 0,
+    rate: 0,
+    years: 0,
     age: undefined as number | undefined,
   });
 

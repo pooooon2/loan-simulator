@@ -4,7 +4,7 @@ type Row = {
 };
 
 export default function Chart({ yearly }: { yearly: Row[] }) {
-  if (!yearly.length) return null;
+  if (!yearly.length || yearly.length < 2) return null;
 
   const width = 600;
   const height = 240;
